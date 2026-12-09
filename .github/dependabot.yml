@@ -4,6 +4,9 @@ updates:
     directory: /rag
     schedule:
       interval: weekly
+    commit-message:
+      prefix: chore
+      include: scope
     groups:
       npm-all:
         patterns: ["*"]
@@ -11,6 +14,9 @@ updates:
     directory: /dashboard
     schedule:
       interval: weekly
+    commit-message:
+      prefix: chore
+      include: scope
     groups:
       npm-all:
         patterns: ["*"]
@@ -18,6 +24,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    commit-message:
+      prefix: ci
+      include: scope
     groups:
       actions-all:
         patterns: ["*"]

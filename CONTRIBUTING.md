@@ -28,8 +28,8 @@ lefthook install               # installs the pre-commit / pre-push gates (needs
   the shipped templates with the real model and is gated behind `EOS_E2E=1`;
   its first run downloads the embedding model (needs network once, then
   cached).
-- Conventional-style commits: `type: Subject` (feat, fix, docs, ci, chore,
-  refactor, test, security).
+- Conventional-style commits: `type(scope): Subject` (feat, fix, docs, ci,
+  chore, refactor, test, security, perf).
 
 ## Pull requests
 

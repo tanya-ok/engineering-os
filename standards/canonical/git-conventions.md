@@ -1,6 +1,6 @@
 # Git conventions
 
-- **Commit format:** `type: Subject`, where type is one of `feat fix docs ci
+- **Commit format:** `type(scope): Subject`, where type is one of `feat fix docs ci
   chore refactor test security perf`. Subject capitalized, no trailing period,
   imperative, roughly 50-72 characters.
 - **Branching:** work on a branch, open a pull request, merge. Adapt to your
