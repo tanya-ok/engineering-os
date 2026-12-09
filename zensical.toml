@@ -24,9 +24,8 @@ nav = [
   { "Portable portfolio" = "portable-portfolio.md" },
 ] },
   { "For maintainers" = [
-  { "Publication readiness" = "publication-readiness.md" },
+  { "Reproduce and verify" = "publication-readiness.md" },
   { "Dashboard planning" = "dashboard-planning.md" },
-  { "History cleanup" = "history-cleanup.md" },
 ] },
 ]
 
