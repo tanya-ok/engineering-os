@@ -14,7 +14,7 @@ repo or in a vault created from `vault-template/`.
 - **Reading**: all three vaults (work, ai, user) are indexed together. Query
   the RAG server (`POST :8765/search`) for grounded context instead of
   guessing.
-- **Writing**: routed by content type per `rag/routing.json`.
+- **Writing**: routed by content type per `rag/routing.json` (created from `rag/routing.example.json` by `scripts/setup.sh`).
   - Your own identity, interaction rules, and observations about the
     collaboration go to the **ai** vault.
   - Durable facts about the user are staged in the **user** vault `_inbox/`,
@@ -34,7 +34,7 @@ Standing behavioral, git, language, and security policies live in
   work state changes; they are the session-start context for every agent.
 - New architecture decisions go to `Architecture/decisions/` using the ADR
   template, numbered sequentially.
-- English only in all committed artifacts.
+- English only in all committed artifacts, with no em dashes or en dashes.
 
 ### Ask first
 - Changing the vault folder structure or index schema.
@@ -44,7 +44,7 @@ Standing behavioral, git, language, and security policies live in
 - Hardcode personal paths; every path comes from config or env.
 - Commit secrets, tokens, or anything matching the anonymization gate
   (`scripts/anonymization-check.sh` runs on pre-commit and pre-push).
-- Rewrite `rag/build_index.py` chunking logic without regenerating the index.
+- Rewrite the chunking logic in `rag/src/chunk.ts` without regenerating the index (`eos-rag index`).
 
 ## Key files
 
@@ -70,3 +70,14 @@ Verify `bd context` before mutations; never use another workspace tracker
 for personal project tasks. Keep runtime databases and task exports local and
 untracked. Any public roadmap requires an explicitly reviewed minimal projection
 without private labels, actor fields or task details.
+
+## Model routing
+
+- Bulk mechanical work (reading many files, classification, summaries, first drafts) goes to a local
+  model when one is available. Design decisions and the final review stay with the strongest
+  available model and a human reviewer.
+- Optional local helpers, not required: `ask-local` (one local model call over files or stdin),
+  `quorum` (several local models answer one design question, a chair summarizes), `pair` (an
+  independent second reader for a brief). They are personal scripts of the maintainer and are not
+  part of this repository. Without them, do the work directly.
+- Local model output is a draft: spot-check it against the source and never present it as verified.
