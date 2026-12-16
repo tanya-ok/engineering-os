@@ -33,12 +33,12 @@
   },
   "dependencies": {
     "@hono/node-server": "2.1.11",
-    "hono": "4.13.23"
+    "hono": "5.0.1"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
     "@types/d3": "7.4.3",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "d3": "7.9.2",
