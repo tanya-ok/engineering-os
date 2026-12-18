@@ -22,6 +22,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: Se
   allocation) and postcss (source-map path traversal) to patched versions.
 
 ### Added
+- Retrieval evaluation: a template query set and runner (`rag/eval/`) plus
+  measured ranking modes, response budgets, and MCP options
+  (`docs/retrieval-evaluation.md`).
 - `eos-rag doctor`: read-only report on vault paths (env or default), the
   index model, and index rows outside the configured paths, which a reindex
   would prune. Docs cover pointing the RAG layer at your own vaults.
