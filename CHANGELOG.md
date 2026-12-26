@@ -22,6 +22,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: Se
   allocation) and postcss (source-map path traversal) to patched versions.
 
 ### Added
+- `eos-rag doctor`: read-only report on vault paths (env or default), the
+  index model, and index rows outside the configured paths, which a reindex
+  would prune. Docs cover pointing the RAG layer at your own vaults.
 - Work-graph dashboard (`dashboard/`, `eos-dashboard`): a local Hono API plus
   a React and d3 browser app over `bd export`. Issues grouped by project (the
   id prefix), `blocks` / `parent-child` / `discovered-from` / `relates_to`
@@ -35,6 +38,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: Se
 - Vault and namespace filters no longer return empty or short results when a
   small vault sits next to a large one: kNN widens until the filtered pool
   fills, and the lexical pass filters inside the query.
+- Dashboard ready queue matches `bd ready` from bd 1.0.0: blocking propagates
+  one level from a blocked parent, future `defer_until` hides an issue, and
+  the `relates-to` link type is recognized. Detail panel marks dependencies
+  missing from the source, which stay blocking unlike in `bd ready`; the
+  sidebar shows data age after a reload.
 - Secret scanning handles root commits and rewritten history without computing
   a nonexistent parent; verify the pinned scanner archive before installation.
 - CI `test` job no longer times out: onnxruntime-node's postinstall tried to
